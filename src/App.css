@@ -1,0 +1,44 @@
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  text-align: center;
+  padding: 40px;
+  min-height: 100vh;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.app-container.light {
+  background-color: #f5f6fa;
+  color: #2d3436;
+}
+
+.app-container.dark {
+  background-color: #1e272e;
+  color: #d2dae2;
+}
+
+button {
+  cursor: pointer;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #0984e3;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #74b9ff;
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
