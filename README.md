@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+HOC для управления темой
+Цель
+Реализовать компонент высшего порядка (HOC) withTheme, который предоставляет оборачиваемому компоненту текущую тему оформления через пропсы. Управление темой и её переключение реализовать в родительском компоненте, который передаёт тему вниз через пропсы, без использования React Context API.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Требования к функционалу
+HOC withTheme
 
-Currently, two official plugins are available:
+Принимает на вход React-компонент (функциональный или классовый).
+Возвращает новый компонент, который:
+Принимает проп theme (строка, например, 'light' или 'dark').
+Передаёт проп theme и остальные пропсы в оборачиваемый компонент.
+Обеспечивает передачу актуального значения темы при изменении пропа theme.
+Сохраняет имя исходного компонента для удобства отладки (displayName).
+Опционально поддерживает forwardRef.
+Управление темой
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+В родительском компоненте реализовать состояние theme с начальными значениями 'light' или 'dark'.
+Добавить UI-элемент (например, кнопку или переключатель), который позволяет менять тему с 'light' на 'dark' и обратно.
+Передавать текущее значение темы как проп theme в компонент, обёрнутый в withTheme.
+Применение темы
 
-## React Compiler
+Оборачиваемый компонент принимает проп theme и использует его для изменения стилей (цвет фона, цвет текста и т.п.).
+При переключении темы стили компонента должны автоматически обновляться.
+Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Технические детали
+Все данные о теме передаются через пропсы сверху вниз.
+HOC должен быть типизирован на TypeScript.
+HOC должен сохранять имя исходного компонента (displayName).
+Оборачиваемый компонент должен принимать проп theme и остальные пропсы без изменений.
+Структура проекта (пример)
+src/
+  hoc/
+    withTheme.tsx      // реализация HOC
+  components/
+    ThemedButton.tsx   // пример компонента, оборачиваемого withTheme
+  App.tsx
+  types.ts   // содержит тип ThemeType
+  index.tsx
+Дополнительные рекомендации
+Для удобства можно определить тип темы как type ThemeType = 'light' | 'dark';.
+В родительском компоненте можно хранить объект с параметрами для каждой темы (цвета, стили).
+HOC просто прокидывает проп theme вниз — логика переключения и состояние темы в родителе.
+Можно реализовать поддержку forwardRef в HOC для удобства.
